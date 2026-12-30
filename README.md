@@ -1,10 +1,31 @@
 # 多癌种肿瘤标志物研究 · TumorML
 
-用 Python 在公开 CancerSEEK 表上比较 AFP、CEA、CA19-9、CA125 四项标志物与年龄性别基线，输出内部评估、逐样本 TreeSHAP 和可离线打开的中文报告。
+TumorML 用 Python 研究多癌种肿瘤标志物组合，比较 95% 和 99% 特异度目标下 I、II 期癌症的检出率。项目包含公开数据校验、模型训练、SHAP 解释、跨队列验证和批次校准。
 
 **仅用于研究。** 数据为确诊病例和健康对照。结果不能直接解释为体检早筛性能、个人患癌概率或诊疗建议。当前只支持经校验的公开版本，不接收院内患者文件。
 
-[研究方法和结果字段](docs/Python分析说明.md) · [模块导航](README.zh-CN.md) · [Python 源码](src/tumorml) · [测试](tests/test_tumorml.py)
+[研究方法和结果字段](docs/Python分析说明.md) · [模块导航](README.zh-CN.md) · [Python 源码](src/tumorml) · [测试](tests)
+
+## 快速运行
+
+在仓库根目录使用 Python 3.11 和 uv 安装完整研究环境。以下命令复现第四阶段的 HGF 分析并运行测试。
+
+```bash
+UV_PROJECT_ENVIRONMENT=.venv-phase2 uv sync --locked --python 3.11 --extra phase3 --extra test
+bash run_phase2.sh --phase4 --download --out artifacts/hgf-study
+bash run_phase2.sh --test -q
+```
+
+结果写入 `artifacts/hgf-study/`。再次运行时指定新的输出目录。已有数据缓存时可以去掉 `--download`。各阶段可独立运行。
+
+| 阶段 | 分析内容 | 入口 |
+|---|---|---|
+| [一](docs/Python分析说明.md) | 基线模型、TreeSHAP、离线 HTML 报告 | `PYTHON=.venv-phase2/bin/python bash run.sh` |
+| [二](docs/phase2/README.md) | 四模型比较与组合筛选 | `bash run_phase2.sh` |
+| [三](docs/phase3/README.md) | 常规肿标与外部验证 | `bash run_phase2.sh --phase3 --external` |
+| [四](docs/phase4/README.md) | HGF 校准与去除实验 | `bash run_phase2.sh --phase4` |
+
+第二至第四阶段需指定 `--out`，首次下载需加 `--download`。第二、第三阶段使用 [TabPFN v2 权重](https://huggingface.co/Prior-Labs/TabPFN-v2-clf)，请先查阅模型许可。
 
 ## 第四阶段 · HGF 跨批次校准与去除对照
 
@@ -76,7 +97,3 @@ bash run.sh --download --out artifacts/research-02
 - Halner 等，[DEcancer v1.0.0](https://doi.org/10.5281/zenodo.7544181)，CC BY 4.0。使用其中 CancerSEEK 的两张表，重新进行标志物选择、转换、拆分和建模。
 - Cohen 等，[Science 2018](https://doi.org/10.1126/science.aar3247)。本项目只研究部分蛋白指标，不复现原文多分析物算法。
 - [SHAP TreeExplainer](https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html)。贡献以模型输出的对数几率计量。
-
-## 旧版兼容
-
-`bash run.sh` 现在启动 Python。旧 R Shiny 可通过 `bash run.sh --legacy` 或旧式端口参数启动，R 依赖清单位于 `requirements-r-legacy.txt`。旧应用未接入新模型，历史说明和测试仅适用于旧版。旧版存在标签泄漏、选模偏倚和图表命名问题，请勿将其结果用于科研结论。

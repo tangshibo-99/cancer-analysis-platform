@@ -200,7 +200,7 @@ img{{display:block;width:100%;max-width:880px;margin:15px auto}}summary{{cursor:
 <div>对照特异度<b>{p.specificity:.1%}</b></div><div>漏检 / 病例<b>{int(p.fn)} / {int(meta.cancer.sum())}</b></div></div>
 <p>主模型在 I 期病例中检出 {int(stage_one.detected)} / {int(stage_one.n)}，在健康对照中误报 {int(p.fp)} / {int(p.fp + p.tn)}。这是确诊病例与健康对照的回顾性比较。不能据此推断无症状人群的早筛表现，评分没有按体检患病率校准。</p></header>
 <section><h2>01　数据与检测限</h2>
-<p>共 {audit["n"]} 人，其中病例 {audit["cancer"]} 人、健康对照 {audit["controls"]} 人。按患者互斥拆分，训练 {n.train} 人、确定阈值 {n.threshold} 人、最终留出 {n.test} 人。按分期与对照分层，种子 {seed}。同一公开队列在重构前已用于探索，留出集仅用于本次流程的内部评估。</p>
+<p>共 {audit["n"]} 人，其中病例 {audit["cancer"]} 人、健康对照 {audit["controls"]} 人。按患者互斥拆分，训练 {n.train} 人、确定阈值 {n.threshold} 人、最终留出 {n.test} 人。按分期与对照分层，种子 {seed}。同一公开队列此前已用于探索性分析，留出集仅用于本次流程的内部评估。</p>
 <p class="note">{audit["any_censored"]} 人有超出检测范围的记录。把实验上下限当浓度读入时，开发集折外 AUC 为 {dev.loc["limits_as_values", "auroc"]:.3f}。统一各训练折的可用范围后为 {dev.loc[PRIMARY, "auroc"]:.3f}。前一种处理只用于检查编码影响。差异不能单独证明批次效应。</p>
 <p>按各项训练样本中的最大下限和最小上限截取，缺少界限时使用训练内实测极值。范围外读数统一映射到相应边界，再取自然对数。该处理为研究假设，不能替代平台间方法学比对。</p></section>
 <section><h2>02　主模型与预设对照</h2>

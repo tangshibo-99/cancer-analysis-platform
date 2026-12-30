@@ -1,63 +1,32 @@
-# R related
-.Rhistory
-.RData
-.Rproj.user
-*.Rproj
+# Local datasets, weights and research outputs
+/data/
+/artifacts/
+/models/
+/logs/
+/temp/
+catboost_info/
+*.joblib
+*.ckpt
 
-# Shiny related
-rsconnect/
+# Python environments, builds and caches
+.venv*/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Editor and system files
 *.log
-
-# Data files (except example data)
-data/*
-!data/example_*.csv
-!data/.gitkeep
-
-# Model files
-models/*
-!models/.gitkeep
-
-# Log files
-logs/*
-!logs/.gitkeep
-
-# Temporary files
-temp/*
-!temp/.gitkeep
 *.tmp
 *.swp
+*.bak
+*.backup
 *~
 .DS_Store
 Thumbs.db
-
-# IDE
 .vscode/
 .idea/
-
-# System files
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-
-# Large files
-*.RData
-*.rds
-*.rda
-
-# Backup files
-*.bak
-*.backup
-
-
-# Python research artifacts
-.venv/
-*.egg-info/
-.pytest_cache/
-artifacts/
-build/
-dist/
-*.joblib
-.ruff_cache/
-
-.venv-phase2/
-catboost_info/
