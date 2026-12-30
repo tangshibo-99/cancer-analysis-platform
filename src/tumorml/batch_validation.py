@@ -10,7 +10,7 @@ from .serum import SERUM_PANELS, nested_predictions, upper_cut
 from .transfer import apply_bounds, workbook
 
 
-def seoul(download):
+def seoul(download, *, include_hcg=True):
     mapping = {
         "CA19-9 (U/ml)": "CA19-9",
         "CA15-3 (U/ml)": "CA15-3",
@@ -22,6 +22,8 @@ def seoul(download):
         "Patient ID": "patient",
         "Type of Malignancy": "type",
     }
+    if not include_hcg:
+        del mapping["βHCG (mU/ml)"]
     d = pd.read_excel(
         workbook("seoul.xlsx", download),
         sheet_name="Table S3",

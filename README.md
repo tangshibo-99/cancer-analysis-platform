@@ -6,6 +6,12 @@
 
 [研究方法和结果字段](docs/Python分析说明.md) · [模块导航](README.zh-CN.md) · [Python 源码](src/tumorml) · [测试](tests/test_tumorml.py)
 
+## 第四阶段 · HGF 跨批次校准与去除对照
+
+[第四阶段报告与复现命令](docs/phase4/README.md) · [分期结果](docs/phase4/metrics.csv) · [配对增益](docs/phase4/paired.csv)
+
+在 CA19-9、CA15-3、CEA 基础上比较加入 HGF 的效果。按批次留出并使用保守血清分界，95% 档同批校准四项比原四项多检出 15/184，99% 档少检出 1/184。该方案需要同批参考对照。详情见报告中的独立阈值分析和回顾性等误报比较。
+
 ## 第三阶段 · 限定肿标与跨批次血清验证
 
 [第三阶段报告与复现命令](docs/phase3/README.md) · [韩国独立血清结果](docs/phase3/seoul.csv) · [其他外部队列](docs/phase3/external.csv)

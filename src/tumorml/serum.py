@@ -27,7 +27,7 @@ def upper_cut(scores, target):
     )
 
 
-def nested_predictions(data, features, targets):
+def nested_predictions(data, features, targets, *, hgf_tail=False):
     from .hospital import PositiveLogit
 
     raw = data[list(features)]
@@ -38,10 +38,14 @@ def nested_predictions(data, features, targets):
     weights = pd.Series(np.where(data.stage == "I", 2.0, 1.0), index=data.index)
 
     def predict(train, test):
+        design = x
+        if hgf_tail:
+            floor = x.loc[train & y.eq(0), "HGF"].quantile(0.90)
+            design = x.assign(HGF=x.HGF.clip(lower=floor))
         model = PositiveLogit().fit(
-            x.loc[train], y.loc[train], weights.loc[train].to_numpy()
+            design.loc[train], y.loc[train], weights.loc[train].to_numpy()
         )
-        return probability(model, x.loc[test])
+        return probability(model, design.loc[test])
 
     scores = pd.Series(index=data.index, dtype=float)
     decision = {
