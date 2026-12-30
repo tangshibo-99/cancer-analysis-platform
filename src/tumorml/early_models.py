@@ -112,6 +112,10 @@ def tree_shap(name, model, x):
 
 
 def tabpfn_shap(model, controls, cases):
+    return exact_shap(model, controls, cases)
+
+
+def exact_shap(model, controls, cases):
     """Exact single-reference SHAP, in probability units, for small panels.
 
     Batch masked inputs across subjects. Each coalition compares the same

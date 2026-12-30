@@ -6,6 +6,12 @@
 
 [研究方法和结果字段](docs/Python分析说明.md) · [模块导航](README.zh-CN.md) · [Python 源码](src/tumorml) · [测试](tests/test_tumorml.py)
 
+## 第三阶段 · 限定肿标与跨批次血清验证
+
+[第三阶段报告与复现命令](docs/phase3/README.md) · [韩国独立血清结果](docs/phase3/seoul.csv) · [其他外部队列](docs/phase3/external.csv)
+
+开发集选出 CA19-9、CA15-3、HGF 三项 TabPFN。在韩国队列，锁定的 99% 目标阈值实际特异度为 99.45%，I 期检出 21/89、II 期 29/95。95% 目标实际仅达 71.82%。报告另列批次差异、阈值校准和加入 CEA、β-HCG 的探索结果。
+
 ## 第二阶段 · 早期检出与 SHAP 组合筛选
 
 [详细报告与复现命令](docs/phase2/README.md) · [分期检出率与置信区间](docs/phase2/metrics.csv) · [开发集组合对比](docs/phase2/development.csv)

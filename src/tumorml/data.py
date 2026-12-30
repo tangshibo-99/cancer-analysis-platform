@@ -92,8 +92,10 @@ def marker_values(series, divisor=1):
     return v, parts[0].str.len()
 
 
-def assemble(clinical, protein, *, extended=False):
+def assemble(clinical, protein, *, extended=False, panel=None):
     source = EXTENDED if extended else SOURCE
+    if panel is not None:
+        source = {m: EXTENDED[m] for m in panel}
     for table, key in [
         (clinical, "Plasma sample ID #"),
         (protein, "Sample ID #"),
@@ -145,7 +147,7 @@ def assemble(clinical, protein, *, extended=False):
     return Cohort(x, meta, audit)
 
 
-def load(path, download=False, *, extended=False):
+def load(path, download=False, *, extended=False, panel=None):
     with ZipFile(io.BytesIO(archive(Path(path), download))) as z:
 
         def table(number):
@@ -154,4 +156,4 @@ def load(path, download=False, *, extended=False):
                     f, dtype=str, keep_default_na=False, encoding="utf-8-sig"
                 )
 
-        return assemble(table(4), table(6), extended=extended)
+        return assemble(table(4), table(6), extended=extended, panel=panel)

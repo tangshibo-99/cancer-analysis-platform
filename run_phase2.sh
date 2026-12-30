@@ -11,6 +11,10 @@ if [[ "$(uname -s)" == Darwin ]]; then
     libs="$("$python" -c 'import sysconfig;print(sysconfig.get_path("purelib"))')/sklearn/.dylibs"
     export DYLD_FALLBACK_LIBRARY_PATH="$libs:${DYLD_FALLBACK_LIBRARY_PATH:-/usr/local/lib}:/usr/lib"
 fi
+if [[ "${1:-}" == "--phase3" ]]; then
+    shift
+    exec "$python" -u -m tumorml.hospital "$@"
+fi
 if [[ "${1:-}" == "--test" ]]; then
     shift
     exec "$python" -m pytest "$@"

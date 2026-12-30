@@ -13,6 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+phase3 = ["tumorml[phase2]", "openpyxl==3.1.5"]
 phase2 = [
     "xgboost==3.0.5; python_version >= '3.11'",
     "lightgbm==4.6.0; python_version >= '3.11'",
