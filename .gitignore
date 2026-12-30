@@ -48,3 +48,16 @@ __pycache__/
 *.bak
 *.backup
 
+
+# Python research artifacts
+.venv/
+*.egg-info/
+.pytest_cache/
+artifacts/
+build/
+dist/
+*.joblib
+.ruff_cache/
+
+.venv-phase2/
+catboost_info/

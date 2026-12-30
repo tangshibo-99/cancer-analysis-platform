@@ -1,42 +1,13 @@
-#!/bin/bash
-
-# ========================================================================
-# 泛癌数据分析平台 - 启动脚本
-# ========================================================================
-
-echo "=========================================="
-echo "  泛癌数据分析平台"
-echo "  Pan-Cancer Analysis Platform"
-echo "=========================================="
-echo ""
-
-# 检查R是否安装
-if ! command -v R &> /dev/null; then
-    echo "❌ 错误: 未检测到R环境"
-    echo "请先运行: bash scripts/install_r_environment.sh"
-    exit 1
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+if [[ "${1:-}" == "--legacy" || "${1:-}" =~ ^[0-9]+$ ]]; then
+  if [[ "$1" == "--legacy" ]]; then shift; fi
+  echo '旧 R 界面仅供参考，未接入 Python 结果。' >&2
+  exec bash scripts/run_legacy.sh "$@"
 fi
-
-echo "✅ R环境检测通过"
-echo ""
-
-# 获取当前目录
-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-cd "$SCRIPT_DIR"
-
-echo "📂 工作目录: $SCRIPT_DIR"
-echo ""
-
-# 设置端口（默认3838）
-PORT=${1:-3838}
-
-echo "🚀 正在启动应用..."
-echo "📍 访问地址: http://localhost:$PORT"
-echo "⏹️  停止应用: 按 Ctrl+C"
-echo ""
-echo "=========================================="
-echo ""
-
-# 启动应用
-R -e "shiny::runApp('src/cancer_analysis_app.R', host='0.0.0.0', port=$PORT)"
-
+PYTHON_BIN="${PYTHON:-python3}"
+if [[ -z "${PYTHON:-}" && -x .venv/bin/python ]]; then PYTHON_BIN=.venv/bin/python; fi
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+if [[ $# -eq 0 ]]; then set -- --download; fi
+exec "$PYTHON_BIN" -m tumorml "$@"
